@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { DemoPage } from "./demo/DemoPage";
+import { HelpCenter } from "./help/HelpCenter";
 import { HelpWidget } from "./widget/HelpWidget";
 import "./demo/demo.css";
 
@@ -9,7 +9,7 @@ if (!root) throw new Error("root fehlt");
 
 createRoot(root).render(
   <StrictMode>
-    <DemoPage />
+    <HelpCenter />
     <HelpWidget />
   </StrictMode>,
 );

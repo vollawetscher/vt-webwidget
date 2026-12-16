@@ -1,0 +1,1412 @@
+{
+  "source": "https://support.video.taxi/api/v2/help_center/de",
+  "categories": [
+    {
+      "id": 360004712374,
+      "name": "Was ist Video.Taxi?",
+      "description": "Live-Übersetzung, Untertitel, Transkripte und Voice-Agents - in Echtzeit, barrierefrei, gehostet in Deutschland."
+    },
+    {
+      "id": 32286407402263,
+      "name": "SUMMARIES - Transkription & Zusammenfassungen mit KI",
+      "description": "Lasse deine Inhalte automatisch transkribieren und zusammenfassen"
+    },
+    {
+      "id": 43900209242007,
+      "name": "SPEECH-EVENTS",
+      "description": "Live-Veranstaltungen in Echtzeit transkribieren, untertiteln und übersetzen."
+    },
+    {
+      "id": 43900224185367,
+      "name": "SPEECH-MEETINGS",
+      "description": "Online-Meetings live in verschiedenen Sprachen transkribieren lassen."
+    },
+    {
+      "id": 43900230710167,
+      "name": "SPEECH-DIALOG",
+      "description": "Gespräche in verschiedenen Sprachen führen, ohne die gleiche Sprache zu sprechen."
+    },
+    {
+      "id": 43900276064535,
+      "name": "SPEECH-TRANSLATOR",
+      "description": "Live-Dolmetschen von Online-Meetings"
+    },
+    {
+      "id": 360004700654,
+      "name": "Livestreaming",
+      "description": "In wenigen Schritten zum eigenen Livestream & Möglichkeiten während des Streams."
+    },
+    {
+      "id": 360004712414,
+      "name": "MEDIEN - Videos und Audios",
+      "description": "Verwalte deine eigenen Medieninhalte mit Video.Taxi"
+    },
+    {
+      "id": 360004784854,
+      "name": "Untertitel, Übersetzungen & Voice-Over",
+      "description": "Live- und VOD-Untertitelung sowie Übersetzungen mit unserer KI"
+    },
+    {
+      "id": 4445953665687,
+      "name": "Player-Features von Video.Taxi",
+      "description": "Hier findest du verschiedene Player-Features, mit denen du den Player für deine Inhalte individuell gestalten kannst."
+    },
+    {
+      "id": 4418574739607,
+      "name": "Mediathek",
+      "description": "Präsentiere deine Inhalte im Netflix-Look. Biete sie frei, gegen Email oder Geld an."
+    },
+    {
+      "id": 360004712454,
+      "name": "Pay per View - Zugangscodes",
+      "description": "Monetarisiere deine Livestreams und Videos"
+    },
+    {
+      "id": 360005756473,
+      "name": "Konto",
+      "description": "Verwalte deine Konto-Daten"
+    },
+    {
+      "id": 1500001288161,
+      "name": "API",
+      "description": "Video.Taxi API"
+    },
+    {
+      "id": 4408135353879,
+      "name": "Expertenwissen",
+      "description": "Technische Details und Spezifikationen"
+    }
+  ],
+  "sections": [
+    {
+      "id": 360010599034,
+      "categoryId": 360004700654,
+      "name": "Einrichtung eines Livestreams",
+      "description": ""
+    },
+    {
+      "id": 34173477423511,
+      "categoryId": 360004700654,
+      "name": "Anpassungen vor dem Livestream",
+      "description": ""
+    },
+    {
+      "id": 360011792533,
+      "categoryId": 360004700654,
+      "name": "Player Einstellungen",
+      "description": ""
+    },
+    {
+      "id": 34773602638359,
+      "categoryId": 360004700654,
+      "name": "Während des Livestreams",
+      "description": ""
+    },
+    {
+      "id": 15961902722455,
+      "categoryId": 360004700654,
+      "name": "Stream In- und Output",
+      "description": ""
+    },
+    {
+      "id": 360010716814,
+      "categoryId": 360004700654,
+      "name": "Live Chat",
+      "description": ""
+    },
+    {
+      "id": 4405371867671,
+      "categoryId": 360004700654,
+      "name": "Nach dem Livestream",
+      "description": ""
+    },
+    {
+      "id": 360010662774,
+      "categoryId": 360004700654,
+      "name": "Kosten",
+      "description": ""
+    },
+    {
+      "id": 1500000075961,
+      "categoryId": 360004712374,
+      "name": "Was ist Video.Taxi?",
+      "description": ""
+    },
+    {
+      "id": 360010622114,
+      "categoryId": 360004712374,
+      "name": "Registrierung & Anmeldung",
+      "description": ""
+    },
+    {
+      "id": 360011741853,
+      "categoryId": 360004712374,
+      "name": "Unser Service",
+      "description": ""
+    },
+    {
+      "id": 12260877327639,
+      "categoryId": 360004712414,
+      "name": "Videos verwalten",
+      "description": "Der Ort, an dem deine aufgenommenen Livestreams und hochgeladenen Videos gespeichert werden."
+    },
+    {
+      "id": 360010650654,
+      "categoryId": 360004712414,
+      "name": "Funktionen",
+      "description": ""
+    },
+    {
+      "id": 360011778893,
+      "categoryId": 360004712414,
+      "name": "Inhalte hinzufügen",
+      "description": ""
+    },
+    {
+      "id": 18690569972503,
+      "categoryId": 360004712414,
+      "name": "Audios verwalten",
+      "description": ""
+    },
+    {
+      "id": 360011815253,
+      "categoryId": 360004712454,
+      "name": "Funktionen",
+      "description": ""
+    },
+    {
+      "id": 360011815513,
+      "categoryId": 360004712454,
+      "name": "Einrichtung von Pay per View",
+      "description": ""
+    },
+    {
+      "id": 360010758694,
+      "categoryId": 360004712454,
+      "name": "Konfliktfälle mit Kunden",
+      "description": "Käuferprobleme lösen"
+    },
+    {
+      "id": 360010782574,
+      "categoryId": 360004784854,
+      "name": "VOD-Untertitelung",
+      "description": ""
+    },
+    {
+      "id": 13632078610839,
+      "categoryId": 360004784854,
+      "name": "Live-Untertitelung",
+      "description": ""
+    },
+    {
+      "id": 360011910913,
+      "categoryId": 360004784854,
+      "name": "Untertitel Übersetzungen erstellen",
+      "description": ""
+    },
+    {
+      "id": 20849702399511,
+      "categoryId": 360004784854,
+      "name": "Voice-Over Übersetzungen erstellen",
+      "description": "Alles, was du brauchst, um in kürzester Zeit deine Videos in anderen Sprachen abspielen zu können und damit deine Reichweite immens zu erhöhen."
+    },
+    {
+      "id": 13992361559447,
+      "categoryId": 360004784854,
+      "name": "Wörterbuch",
+      "description": ""
+    },
+    {
+      "id": 360010648794,
+      "categoryId": 360005756473,
+      "name": "Kontodetails",
+      "description": ""
+    },
+    {
+      "id": 360010664454,
+      "categoryId": 360005756473,
+      "name": "Unterkonten",
+      "description": ""
+    },
+    {
+      "id": 43212557330583,
+      "categoryId": 360005756473,
+      "name": "Wörterbücher",
+      "description": ""
+    },
+    {
+      "id": 4404980350231,
+      "categoryId": 360005756473,
+      "name": "Statistik-Übersicht",
+      "description": ""
+    },
+    {
+      "id": 360011033194,
+      "categoryId": 360005756473,
+      "name": "Finanzielles",
+      "description": ""
+    },
+    {
+      "id": 360010664514,
+      "categoryId": 360005756473,
+      "name": "Verbundene Social Media Konten",
+      "description": ""
+    },
+    {
+      "id": 360010664494,
+      "categoryId": 360005756473,
+      "name": "E-Mail Vorlage",
+      "description": ""
+    },
+    {
+      "id": 360010664534,
+      "categoryId": 360005756473,
+      "name": "Permalink Live-Player",
+      "description": ""
+    },
+    {
+      "id": 5568290424599,
+      "categoryId": 360005756473,
+      "name": "Player Analytics",
+      "description": "Video.Taxi bietet dir die Möglichkeit durch die Integration deiner eigenen Analyse Tools das Verhalten deiner Zuschauer zu analysieren."
+    },
+    {
+      "id": 1500001901701,
+      "categoryId": 1500001288161,
+      "name": "Allgemeines",
+      "description": ""
+    },
+    {
+      "id": 5868187596055,
+      "categoryId": 4408135353879,
+      "name": "Anpassungsfähigkeit des Players",
+      "description": "Dynamische Anpassung des Players an den Videoinhalt"
+    },
+    {
+      "id": 4410542591767,
+      "categoryId": 4408135353879,
+      "name": "Traffic",
+      "description": "Traffic-Berechnung für die Abrufe von Videos on Demand"
+    },
+    {
+      "id": 4410533409303,
+      "categoryId": 4408135353879,
+      "name": "Datenschutz und Informationssicherheit",
+      "description": "Hier findest du Details zum Thema Datenschutz, Speicherung von Daten und Cookies sowie zu unserer ISO/IEC 27001 Zertifizierung"
+    },
+    {
+      "id": 4408136070295,
+      "categoryId": 4408135353879,
+      "name": "Sicherheit",
+      "description": ""
+    },
+    {
+      "id": 4418574747415,
+      "categoryId": 4418574739607,
+      "name": "Mediathek einrichten",
+      "description": ""
+    },
+    {
+      "id": 4418591205655,
+      "categoryId": 4418574739607,
+      "name": "Mit Inhalten befüllen",
+      "description": ""
+    },
+    {
+      "id": 4445990534423,
+      "categoryId": 4445953665687,
+      "name": "URL-Befehle für Playeranpassungen",
+      "description": "Player-Aufrufe für individuelle Automatisierungen"
+    },
+    {
+      "id": 4446467288343,
+      "categoryId": 4445953665687,
+      "name": "Nützliche Funktionen des Players",
+      "description": "Aufwertung des Players mit eigenen Inhalten und zusätzlichen Features"
+    },
+    {
+      "id": 32286427708311,
+      "categoryId": 32286407402263,
+      "name": "Transkription/Zusammenfassung erstellen",
+      "description": ""
+    },
+    {
+      "id": 36221602057751,
+      "categoryId": 32286407402263,
+      "name": "Allgemein",
+      "description": ""
+    },
+    {
+      "id": 36249318132887,
+      "categoryId": 32286407402263,
+      "name": "Konto",
+      "description": ""
+    },
+    {
+      "id": 41827208514583,
+      "categoryId": 32286407402263,
+      "name": "Meetings",
+      "description": ""
+    },
+    {
+      "id": 42658287774615,
+      "categoryId": 43900209242007,
+      "name": "Allgemein",
+      "description": ""
+    },
+    {
+      "id": 44765416491159,
+      "categoryId": 43900209242007,
+      "name": "Erweitert",
+      "description": ""
+    },
+    {
+      "id": 42658288444311,
+      "categoryId": 43900224185367,
+      "name": "Allgemein",
+      "description": ""
+    },
+    {
+      "id": 44793776003607,
+      "categoryId": 43900224185367,
+      "name": "Erweitert",
+      "description": ""
+    },
+    {
+      "id": 42658271374103,
+      "categoryId": 43900230710167,
+      "name": "Allgemein",
+      "description": ""
+    },
+    {
+      "id": 45407497790615,
+      "categoryId": 43900230710167,
+      "name": "Erweitert",
+      "description": ""
+    },
+    {
+      "id": 42658143609111,
+      "categoryId": 43900276064535,
+      "name": "Allgemein",
+      "description": ""
+    },
+    {
+      "id": 45407594549015,
+      "categoryId": 43900276064535,
+      "name": "Erweitert",
+      "description": ""
+    }
+  ],
+  "articles": [
+    {
+      "id": 360058056433,
+      "sectionId": 360010599034,
+      "title": "Livestream erstellen"
+    },
+    {
+      "id": 33981927358871,
+      "sectionId": 360010599034,
+      "title": "Voreinstellungen bei der Erstellung vornehmen"
+    },
+    {
+      "id": 33981582255383,
+      "sectionId": 360010599034,
+      "title": "Einstellungen eines vorigen Streams übernehmen (duplizieren)"
+    },
+    {
+      "id": 45119976914583,
+      "sectionId": 360010622114,
+      "title": "Neu bei Video.Taxi registrieren"
+    },
+    {
+      "id": 45121035446807,
+      "sectionId": 360010622114,
+      "title": "Mit einem existierenden Konto bei Video.Taxi anmelden"
+    },
+    {
+      "id": 45121183353879,
+      "sectionId": 360010622114,
+      "title": "Passwort vergessen und zurücksetzen"
+    },
+    {
+      "id": 360058273033,
+      "sectionId": 360010648794,
+      "title": "Wie ändere ich mein Passwort?"
+    },
+    {
+      "id": 14761552586775,
+      "sectionId": 360010648794,
+      "title": "Anmeldung mit Passwort und 2-Faktor Authentifizierung"
+    },
+    {
+      "id": 41315141363863,
+      "sectionId": 360010648794,
+      "title": "E-Mail für Rechnungsversand"
+    },
+    {
+      "id": 360056412674,
+      "sectionId": 360010648794,
+      "title": "Lassen sich Kontodetails nachträglich noch ändern?"
+    },
+    {
+      "id": 4679669547927,
+      "sectionId": 360010648794,
+      "title": "Konto löschen"
+    },
+    {
+      "id": 360058057673,
+      "sectionId": 360010648794,
+      "title": "Zeitzone umstellen"
+    },
+    {
+      "id": 12378106884503,
+      "sectionId": 360010650654,
+      "title": "Videodetails"
+    },
+    {
+      "id": 12571917668887,
+      "sectionId": 360010650654,
+      "title": "Statistik"
+    },
+    {
+      "id": 23306472727831,
+      "sectionId": 360010650654,
+      "title": "Sicherheit: Sichtbarkeit, Passwortschutz und Downloads"
+    },
+    {
+      "id": 360056842074,
+      "sectionId": 360010650654,
+      "title": "Download von Inhalten"
+    },
+    {
+      "id": 12571334962967,
+      "sectionId": 360010650654,
+      "title": "Persönliche ID für die URL erstellen"
+    },
+    {
+      "id": 4407920327319,
+      "sectionId": 360010650654,
+      "title": "Videos mit Markern in Abschnitte aufteilen"
+    },
+    {
+      "id": 360056462714,
+      "sectionId": 360010650654,
+      "title": "Trimming: Nur einen bestimmten Ausschnitt anzeigen lassen"
+    },
+    {
+      "id": 360056462394,
+      "sectionId": 360010650654,
+      "title": "Grafiken und Texte (Annotations) im Video einbetten"
+    },
+    {
+      "id": 360058057913,
+      "sectionId": 360010662774,
+      "title": "Wie viel kostet es, live zu streamen?"
+    },
+    {
+      "id": 360058344733,
+      "sectionId": 360010664454,
+      "title": "Wozu dienen Unterkonten?"
+    },
+    {
+      "id": 360056469494,
+      "sectionId": 360010664454,
+      "title": "Wie füge ich ein Unterkonto hinzu?"
+    },
+    {
+      "id": 29956237028375,
+      "sectionId": 360010664454,
+      "title": "Rechnungen an eine weitere E-Mail-Adresse senden lassen"
+    },
+    {
+      "id": 360056530314,
+      "sectionId": 360010664494,
+      "title": "Welche Funktionen haben E-Mail Vorlagen?"
+    },
+    {
+      "id": 360058400933,
+      "sectionId": 360010664494,
+      "title": "Was sind Platzhalter?"
+    },
+    {
+      "id": 360056531174,
+      "sectionId": 360010664494,
+      "title": "Welche Platzhalter gibt es?"
+    },
+    {
+      "id": 360056470434,
+      "sectionId": 360010664514,
+      "title": "Welche Vorteile bietet mir das Verbinden von Social Media Konten?"
+    },
+    {
+      "id": 360058345173,
+      "sectionId": 360010664514,
+      "title": "Welche Social Media Konten kann ich hinzufügen?"
+    },
+    {
+      "id": 360058345233,
+      "sectionId": 360010664514,
+      "title": "Wie füge ich Social Media Konten hinzu?"
+    },
+    {
+      "id": 360056472814,
+      "sectionId": 360010664534,
+      "title": "Was ist der Permalink Player?"
+    },
+    {
+      "id": 360058601173,
+      "sectionId": 360010716814,
+      "title": "Wozu dient der Chat?"
+    },
+    {
+      "id": 360056461174,
+      "sectionId": 360010716814,
+      "title": "Einrichtung des Chats"
+    },
+    {
+      "id": 4406082864279,
+      "sectionId": 360010716814,
+      "title": "Umfragen"
+    },
+    {
+      "id": 18517599541527,
+      "sectionId": 360010716814,
+      "title": "Chat extern einbetten"
+    },
+    {
+      "id": 360058796053,
+      "sectionId": 360010758694,
+      "title": "Endkunde hat Ticket gekauft, aber keine Bestätigungsemail erhalten"
+    },
+    {
+      "id": 360059707433,
+      "sectionId": 360010758694,
+      "title": "Kunde kann Zahlung nicht vornehmen"
+    },
+    {
+      "id": 360059707593,
+      "sectionId": 360010758694,
+      "title": "Video spielt trotz Code-Eingabe nicht ab"
+    },
+    {
+      "id": 360058798713,
+      "sectionId": 360010758694,
+      "title": "Kunde kann eine Bezahlung nachweisen, hat aber kein Ticket bekommen"
+    },
+    {
+      "id": 360058798813,
+      "sectionId": 360010758694,
+      "title": "Endkunde wünscht eine Erstattung"
+    },
+    {
+      "id": 360056463434,
+      "sectionId": 360010782574,
+      "title": "Untertitel erstellen"
+    },
+    {
+      "id": 360056989354,
+      "sectionId": 360010782574,
+      "title": "Untertitel bearbeiten"
+    },
+    {
+      "id": 360058867853,
+      "sectionId": 360010782574,
+      "title": "Untertitel herunterladen & exportieren"
+    },
+    {
+      "id": 23933711106583,
+      "sectionId": 360010782574,
+      "title": "Existierende Untertitel hochladen"
+    },
+    {
+      "id": 15786623312919,
+      "sectionId": 360010782574,
+      "title": "Redeprotokoll/Transkript erhalten"
+    },
+    {
+      "id": 31279843144599,
+      "sectionId": 360010782574,
+      "title": "Sprechernamen zuweisen/ändern"
+    },
+    {
+      "id": 13386865394199,
+      "sectionId": 360011033194,
+      "title": "Mein Abonnement"
+    },
+    {
+      "id": 4403946701719,
+      "sectionId": 360011033194,
+      "title": "Was sind Reseller Codes?"
+    },
+    {
+      "id": 4403946679191,
+      "sectionId": 360011033194,
+      "title": "Wie füge ich einen Reseller Code zu meinem Konto hinzu?"
+    },
+    {
+      "id": 1500008509402,
+      "sectionId": 360011033194,
+      "title": "Wo finde ich meine Rechnungen?"
+    },
+    {
+      "id": 21483170144279,
+      "sectionId": 360011033194,
+      "title": "Abrechnungen bei SPEECH, Voice-Over und Untertitelung"
+    },
+    {
+      "id": 4415723968279,
+      "sectionId": 360011741853,
+      "title": "DSGVO-Konformität"
+    },
+    {
+      "id": 360056398574,
+      "sectionId": 360011741853,
+      "title": "Warum muss ich bezahlen, wenn andere Plattformen kostenlos sind?"
+    },
+    {
+      "id": 360058145953,
+      "sectionId": 360011741853,
+      "title": "Wie unterscheidet sich Video.Taxi von YouTube?"
+    },
+    {
+      "id": 360056411294,
+      "sectionId": 360011778893,
+      "title": "Wie füge ich Inhalte hinzu?"
+    },
+    {
+      "id": 360058284113,
+      "sectionId": 360011778893,
+      "title": "Welche Dateiformate sind zulässig?"
+    },
+    {
+      "id": 21849435800727,
+      "sectionId": 360011778893,
+      "title": "Videos mit mehreren Audiospuren"
+    },
+    {
+      "id": 360058336213,
+      "sectionId": 360011792533,
+      "title": "Player Layout: Eigenes Logo, Autoplay und teilen erlauben"
+    },
+    {
+      "id": 19218633389079,
+      "sectionId": 360011792533,
+      "title": "Trailer oder Vorschaubild vor dem Livestream anzeigen lassen"
+    },
+    {
+      "id": 1500002433581,
+      "sectionId": 360011792533,
+      "title": "Maximale Anzahl der Zuschauer ändern"
+    },
+    {
+      "id": 34802507220375,
+      "sectionId": 360011792533,
+      "title": "Teile Links im Player"
+    },
+    {
+      "id": 360056461374,
+      "sectionId": 360011792533,
+      "title": "Zugang zum Livestream mit Passwort sichern"
+    },
+    {
+      "id": 26068118196759,
+      "sectionId": 360011792533,
+      "title": "Persönliche ID für die URL erstellen"
+    },
+    {
+      "id": 31420584238103,
+      "sectionId": 360011792533,
+      "title": "ecoPlayer: Gesparte CO2-Emissionen und Reisekosten ermitteln und anzeigen"
+    },
+    {
+      "id": 360058448913,
+      "sectionId": 360011815253,
+      "title": "Was ist Pay per View?"
+    },
+    {
+      "id": 360058450253,
+      "sectionId": 360011815253,
+      "title": "Inhalte direkt über Video.Taxi verkaufen"
+    },
+    {
+      "id": 360056580054,
+      "sectionId": 360011815253,
+      "title": "Zugangscodes erstellen "
+    },
+    {
+      "id": 360058794753,
+      "sectionId": 360011815253,
+      "title": "Einnahmen, Gebühren und Abrechnung"
+    },
+    {
+      "id": 360058933053,
+      "sectionId": 360011815513,
+      "title": "Wie verkaufe ich Videos via Pay per View?"
+    },
+    {
+      "id": 360056578714,
+      "sectionId": 360011815513,
+      "title": "Wie richte ich Pay per View (PPV) für einen Livestream ein?"
+    },
+    {
+      "id": 4412666273943,
+      "sectionId": 360011815513,
+      "title": "Anpassung des Kaufbuttons im Player"
+    },
+    {
+      "id": 5568884439575,
+      "sectionId": 360011815513,
+      "title": "Nutzerregistrierung einrichten "
+    },
+    {
+      "id": 360059201653,
+      "sectionId": 360011815513,
+      "title": "Mehrere Inhalte über ein Produkt verkaufen"
+    },
+    {
+      "id": 360058450373,
+      "sectionId": 360011815513,
+      "title": "Wie lässt sich die Kaufbestätigungsemail anpassen?"
+    },
+    {
+      "id": 360056578774,
+      "sectionId": 360011815513,
+      "title": "Wie stelle ich den Endkundenpreis ein?"
+    },
+    {
+      "id": 360058932633,
+      "sectionId": 360011815513,
+      "title": "Pay per View für Videos einrichten"
+    },
+    {
+      "id": 360056989294,
+      "sectionId": 360011910913,
+      "title": "Untertitel/Transkript automatisch übersetzen im VOD"
+    },
+    {
+      "id": 15067294967703,
+      "sectionId": 360011910913,
+      "title": "Untertitel in verschiedenen Sprachen im Livestream"
+    },
+    {
+      "id": 45146988358935,
+      "sectionId": 1500000075961,
+      "title": "Übersicht: Das ist Video.Taxi"
+    },
+    {
+      "id": 45147018994839,
+      "sectionId": 1500000075961,
+      "title": "Auf der Video.Taxi Startseite zurechtfinden"
+    },
+    {
+      "id": 360060739173,
+      "sectionId": 1500000075961,
+      "title": "Wer betreibt Video.Taxi?"
+    },
+    {
+      "id": 1500010049542,
+      "sectionId": 1500001901701,
+      "title": "Wo finde ich die Video.Taxi API Keys?"
+    },
+    {
+      "id": 30273522010519,
+      "sectionId": 1500001901701,
+      "title": "Einen API-Schlüssel erstellen"
+    },
+    {
+      "id": 4405932419095,
+      "sectionId": 1500001901701,
+      "title": "Dokumentation der Video.Taxi API"
+    },
+    {
+      "id": 4405363477271,
+      "sectionId": 4404980350231,
+      "title": "Was wird in der Statistik Übersicht angezeigt?"
+    },
+    {
+      "id": 4405363246359,
+      "sectionId": 4404980350231,
+      "title": "Wo finde ich die Statistik Übersicht?"
+    },
+    {
+      "id": 23857068276375,
+      "sectionId": 4404980350231,
+      "title": "Übersicht der Service-Nutzung (Untertitel, Voice-Over und Speech)"
+    },
+    {
+      "id": 4405371870231,
+      "sectionId": 4405371867671,
+      "title": "Livestream Statistik"
+    },
+    {
+      "id": 4408150594711,
+      "sectionId": 4408136070295,
+      "title": "Sicherheitsmerkmale von Video.Taxi"
+    },
+    {
+      "id": 20756819778455,
+      "sectionId": 4408136070295,
+      "title": "Freigabe essentieller Video.Taxi URLs für Firewalls & VPN"
+    },
+    {
+      "id": 360058920253,
+      "sectionId": 4410533409303,
+      "title": "ISO/IEC 27001 Zertifizierung"
+    },
+    {
+      "id": 4852366552855,
+      "sectionId": 4410533409303,
+      "title": "Auftragsdatenverabeitung (ADV)"
+    },
+    {
+      "id": 11562036194583,
+      "sectionId": 4410533409303,
+      "title": "Cookies"
+    },
+    {
+      "id": 4410533506583,
+      "sectionId": 4410533409303,
+      "title": "Datenspeicherung"
+    },
+    {
+      "id": 32417223191575,
+      "sectionId": 4410533409303,
+      "title": "Werden meine Daten zum Training von KI-Modellen verwendet?"
+    },
+    {
+      "id": 4410542461463,
+      "sectionId": 4410542591767,
+      "title": "Traffic Berechnung"
+    },
+    {
+      "id": 4418574813719,
+      "sectionId": 4418574747415,
+      "title": "Einrichten der Mediathek"
+    },
+    {
+      "id": 14930258320279,
+      "sectionId": 4418574747415,
+      "title": "Titel und Vorschaubild/-video einstellen"
+    },
+    {
+      "id": 12147346094359,
+      "sectionId": 4418574747415,
+      "title": "Eigenes Logo verwenden"
+    },
+    {
+      "id": 13251634066967,
+      "sectionId": 4418574747415,
+      "title": "Anordnung von Kategorien und Videos ändern"
+    },
+    {
+      "id": 14930230590615,
+      "sectionId": 4418574747415,
+      "title": "Fusszeile erstellen"
+    },
+    {
+      "id": 4418569707415,
+      "sectionId": 4418591205655,
+      "title": "Kategorien hinzufügen"
+    },
+    {
+      "id": 11752425625623,
+      "sectionId": 4418591205655,
+      "title": "VODs oder Livestreams hinzufügen"
+    },
+    {
+      "id": 12233945449239,
+      "sectionId": 4418591205655,
+      "title": "Unterkategorien hinzufügen"
+    },
+    {
+      "id": 14930203523607,
+      "sectionId": 4418591205655,
+      "title": "Beschreibungstext von Videos formulieren"
+    },
+    {
+      "id": 4410156365207,
+      "sectionId": 4445990534423,
+      "title": "Automatische Aktivierung von Untertiteln in der gewünschten Sprache im Player"
+    },
+    {
+      "id": 31630057421591,
+      "sectionId": 4445990534423,
+      "title": "Video mit spezifischer Audiospur einbetten"
+    },
+    {
+      "id": 4410156298519,
+      "sectionId": 4445990534423,
+      "title": "Titel/Untertitel im Player ausblenden"
+    },
+    {
+      "id": 4410161744919,
+      "sectionId": 4445990534423,
+      "title": "Ein- und Ausblendung der Steuerelemente im Player"
+    },
+    {
+      "id": 4410154985751,
+      "sectionId": 4445990534423,
+      "title": "Hintergrundfarbe im Player"
+    },
+    {
+      "id": 4446509088791,
+      "sectionId": 4446467288343,
+      "title": "Social Sharing"
+    },
+    {
+      "id": 4446570558615,
+      "sectionId": 4446467288343,
+      "title": "Links für externe Inhalte"
+    },
+    {
+      "id": 14860625622423,
+      "sectionId": 4446467288343,
+      "title": "Zurückspulen und Anhalten mit Timeshift"
+    },
+    {
+      "id": 15933408265623,
+      "sectionId": 4446467288343,
+      "title": "Look des Players anpassen"
+    },
+    {
+      "id": 5266704754327,
+      "sectionId": 5568290424599,
+      "title": "Einsatz von Matomo"
+    },
+    {
+      "id": 5868321167383,
+      "sectionId": 5868187596055,
+      "title": "Dynamische Playeranpassung"
+    },
+    {
+      "id": 360058281033,
+      "sectionId": 12260877327639,
+      "title": "Was bietet der Bereich \"Medien\"?"
+    },
+    {
+      "id": 23838339773719,
+      "sectionId": 12260877327639,
+      "title": "Inhalte im Cockpitplayer anpassen"
+    },
+    {
+      "id": 12597030665495,
+      "sectionId": 12260877327639,
+      "title": "Erleichterte Suche in deinen Medien"
+    },
+    {
+      "id": 12260959345687,
+      "sectionId": 12260877327639,
+      "title": "Mehrfachänderung: Alles auf einen Blick"
+    },
+    {
+      "id": 13632278024215,
+      "sectionId": 13632078610839,
+      "title": "Automatische Untertitel für Livestream aktivieren"
+    },
+    {
+      "id": 31953382257303,
+      "sectionId": 13632078610839,
+      "title": "Eingabesprache während des Livestreams wechseln"
+    },
+    {
+      "id": 13633136067479,
+      "sectionId": 13632078610839,
+      "title": "Live Untertitel Editor"
+    },
+    {
+      "id": 13992394545943,
+      "sectionId": 13992361559447,
+      "title": "Spracherkennung durch Wörterbücher verbessern"
+    },
+    {
+      "id": 23834478768151,
+      "sectionId": 13992361559447,
+      "title": "Wörterbuch aus Datei importieren"
+    },
+    {
+      "id": 43148480932887,
+      "sectionId": 13992361559447,
+      "title": "Mehrsprachige Wörterbücher"
+    },
+    {
+      "id": 4412664533655,
+      "sectionId": 15961902722455,
+      "title": "RTMP Push Input"
+    },
+    {
+      "id": 1500010912921,
+      "sectionId": 15961902722455,
+      "title": "Video On Demand (VOD) als Livestreamquelle (\"Premiere a VOD\")"
+    },
+    {
+      "id": 360058790033,
+      "sectionId": 15961902722455,
+      "title": "Was ist ein Encoder?"
+    },
+    {
+      "id": 360063046553,
+      "sectionId": 15961902722455,
+      "title": "Ohne Extra Technik streamen"
+    },
+    {
+      "id": 360058865493,
+      "sectionId": 15961902722455,
+      "title": "Eine Zoom Konferenz live zu Video.Taxi streamen"
+    },
+    {
+      "id": 360058690233,
+      "sectionId": 15961902722455,
+      "title": "Multistreaming - Livestreaming zu weiteren Social Media Konten und RTMP Servern"
+    },
+    {
+      "id": 1500000929541,
+      "sectionId": 15961902722455,
+      "title": "Livestreaming zu Instagram"
+    },
+    {
+      "id": 18691127908503,
+      "sectionId": 18690569972503,
+      "title": "Kann man auch Audiodateien hochladen?"
+    },
+    {
+      "id": 18691096816023,
+      "sectionId": 18690569972503,
+      "title": "Redeprotokoll/Untertitel einer Audiodatei automatisch generieren"
+    },
+    {
+      "id": 20849729107223,
+      "sectionId": 20849702399511,
+      "title": "So funktioniert Voice-Over*"
+    },
+    {
+      "id": 20849690065175,
+      "sectionId": 20849702399511,
+      "title": "So nutzt du Voice-Over* für dein Video"
+    },
+    {
+      "id": 22834760925463,
+      "sectionId": 20849702399511,
+      "title": "Audiospuren bearbeiten"
+    },
+    {
+      "id": 20849760343703,
+      "sectionId": 20849702399511,
+      "title": "Auswahl der Sprachen im Player"
+    },
+    {
+      "id": 35982262493719,
+      "sectionId": 32286427708311,
+      "title": "Schritt 1: Inhalt hochladen"
+    },
+    {
+      "id": 37085172661911,
+      "sectionId": 32286427708311,
+      "title": "Die verschiedenen Arten von Zusammenfassungen"
+    },
+    {
+      "id": 42686698507159,
+      "sectionId": 32286427708311,
+      "title": "Sprecher und Tagesordnungspunkte angeben"
+    },
+    {
+      "id": 36088576918679,
+      "sectionId": 32286427708311,
+      "title": "Schritt 2: Kontrolle des Transkripts"
+    },
+    {
+      "id": 36089450722967,
+      "sectionId": 32286427708311,
+      "title": "Sprechernamen zuweisen/ändern"
+    },
+    {
+      "id": 39225722789143,
+      "sectionId": 32286427708311,
+      "title": "Automatische Sprechererkennung"
+    },
+    {
+      "id": 36636644418327,
+      "sectionId": 32286427708311,
+      "title": "Zuordnung der Tagesordnungspunkte prüfen"
+    },
+    {
+      "id": 36144872565399,
+      "sectionId": 32286427708311,
+      "title": "Schritt 3: Zusammenfassung erhalten"
+    },
+    {
+      "id": 42716055270423,
+      "sectionId": 32286427708311,
+      "title": "Tagesordnungspunkte auf \"nicht öffentlich\" stellen"
+    },
+    {
+      "id": 34088062032279,
+      "sectionId": 34173477423511,
+      "title": "Livestream Details ändern"
+    },
+    {
+      "id": 360059076433,
+      "sectionId": 34173477423511,
+      "title": "Livestream Einstellungen testen"
+    },
+    {
+      "id": 34081251192855,
+      "sectionId": 34173477423511,
+      "title": "Untertitel hinzufügen"
+    },
+    {
+      "id": 18517977068567,
+      "sectionId": 34173477423511,
+      "title": "Livestream manuell starten"
+    },
+    {
+      "id": 34774518935447,
+      "sectionId": 34773602638359,
+      "title": "Laufzeit verlängern"
+    },
+    {
+      "id": 34802733019927,
+      "sectionId": 34773602638359,
+      "title": "Cockpit: Den Überblick behalten"
+    },
+    {
+      "id": 36465847746583,
+      "sectionId": 36221602057751,
+      "title": "Bei SUMMARIES anmelden/registrieren"
+    },
+    {
+      "id": 36221648892695,
+      "sectionId": 36221602057751,
+      "title": "Übersicht über deine Zusammenfassungen"
+    },
+    {
+      "id": 41258107817751,
+      "sectionId": 36221602057751,
+      "title": "Datenschutz und Informationssicherheit"
+    },
+    {
+      "id": 36249419243927,
+      "sectionId": 36249318132887,
+      "title": "Konto-Details"
+    },
+    {
+      "id": 37496797912471,
+      "sectionId": 36249318132887,
+      "title": "Statistiken"
+    },
+    {
+      "id": 40100924338071,
+      "sectionId": 36249318132887,
+      "title": "Audiosamples hochladen, um Sprechererkennung zu verbessern"
+    },
+    {
+      "id": 36305425343383,
+      "sectionId": 36249318132887,
+      "title": "Unterkonten: In Organisationen zusammenarbeiten"
+    },
+    {
+      "id": 36249318447639,
+      "sectionId": 36249318132887,
+      "title": "Wörterbucher zur Verbesserung der Spracherkennung"
+    },
+    {
+      "id": 41827231761431,
+      "sectionId": 41827208514583,
+      "title": "Präsenz-Meetings aufnehmen und zusammenfassen"
+    },
+    {
+      "id": 41854805362839,
+      "sectionId": 41827208514583,
+      "title": "Teams-Meetings aufnehmen, transkribieren und zusammenfassen"
+    },
+    {
+      "id": 41994881578775,
+      "sectionId": 41827208514583,
+      "title": "Microsoft-Kalender verknüpfen"
+    },
+    {
+      "id": 41824979084695,
+      "sectionId": 42658143609111,
+      "title": "Was ist der SPEECH-TRANSLATOR?"
+    },
+    {
+      "id": 41796955402775,
+      "sectionId": 42658143609111,
+      "title": "Den Translator öffnen"
+    },
+    {
+      "id": 41797096575255,
+      "sectionId": 42658143609111,
+      "title": "Wie erstelle ich ein Translator-Meeting?"
+    },
+    {
+      "id": 41797145480471,
+      "sectionId": 42658143609111,
+      "title": "Transkript und Zusammenfassung eines Translator-Meetings erhalten"
+    },
+    {
+      "id": 42658920538007,
+      "sectionId": 42658271374103,
+      "title": "Was ist SPEECH-DIALOG?"
+    },
+    {
+      "id": 43244837559063,
+      "sectionId": 42658271374103,
+      "title": "Eine Dialog-Session starten"
+    },
+    {
+      "id": 43245364377495,
+      "sectionId": 42658271374103,
+      "title": "So treten Teilnehmer der Dialog-Session bei"
+    },
+    {
+      "id": 42658628005399,
+      "sectionId": 42658287774615,
+      "title": "Was ist SPEECH-EVENTS?"
+    },
+    {
+      "id": 43062164355479,
+      "sectionId": 42658287774615,
+      "title": "Einen Raum anlegen und Transkription starten"
+    },
+    {
+      "id": 43063110484375,
+      "sectionId": 42658287774615,
+      "title": "So sehen deine Zuschauenden die Transkription/Übersetzung"
+    },
+    {
+      "id": 43064339755671,
+      "sectionId": 42658287774615,
+      "title": "Transkript nach einer Session erhalten"
+    },
+    {
+      "id": 44589101081367,
+      "sectionId": 42658287774615,
+      "title": "Transkript bearbeiten"
+    },
+    {
+      "id": 43148318276631,
+      "sectionId": 42658287774615,
+      "title": "Info-Button einblenden"
+    },
+    {
+      "id": 42658731377303,
+      "sectionId": 42658288444311,
+      "title": "Was ist SPEECH-MEETINGS?"
+    },
+    {
+      "id": 43212858667927,
+      "sectionId": 42658288444311,
+      "title": "Einen Transkriptions-Bot ins Meeting hinzufügen"
+    },
+    {
+      "id": 43212903335063,
+      "sectionId": 42658288444311,
+      "title": "Live-Transkription und Übersetzung während des Meetings verfolgen"
+    },
+    {
+      "id": 43212943987991,
+      "sectionId": 42658288444311,
+      "title": "Transkript nach dem Meeting erhalten"
+    },
+    {
+      "id": 43213143440791,
+      "sectionId": 42658288444311,
+      "title": "Bot mit Microsoft-Kalender synchronisieren"
+    },
+    {
+      "id": 43212615526935,
+      "sectionId": 43212557330583,
+      "title": "Spracherkennung durch Wörterbücher verbessern"
+    },
+    {
+      "id": 43212587372055,
+      "sectionId": 43212557330583,
+      "title": "Wörterbuch aus Datei importieren"
+    },
+    {
+      "id": 43212602363927,
+      "sectionId": 43212557330583,
+      "title": "Mehrsprachige Wörterbücher"
+    },
+    {
+      "id": 43065477133847,
+      "sectionId": 44765416491159,
+      "title": "Erweiterte Einstellungen beim Öffnen der Session (Textausrichtung & QR-Code)"
+    },
+    {
+      "id": 44793786970775,
+      "sectionId": 44765416491159,
+      "title": "Spracherkennung durch Wörterbuch/Vokabular verbessern"
+    },
+    {
+      "id": 45407435674135,
+      "sectionId": 44765416491159,
+      "title": "Mehrsprachige Wörterbücher"
+    },
+    {
+      "id": 45786008319511,
+      "sectionId": 44765416491159,
+      "title": "Wörterbuch aus Datei importieren"
+    },
+    {
+      "id": 44763997527831,
+      "sectionId": 44765416491159,
+      "title": "Speech Events Chrome-Erweiterung"
+    },
+    {
+      "id": 43499900096791,
+      "sectionId": 44793776003607,
+      "title": "Begrüßungsnachricht anpassen"
+    },
+    {
+      "id": 43499442042263,
+      "sectionId": 44793776003607,
+      "title": "Bot-Bild anpassen"
+    },
+    {
+      "id": 44793742507799,
+      "sectionId": 44793776003607,
+      "title": "Spracherkennung durch Wörterbuch/Vokabular verbessern"
+    },
+    {
+      "id": 45407451240471,
+      "sectionId": 44793776003607,
+      "title": "Mehrsprachige Wörterbücher"
+    },
+    {
+      "id": 45786034940823,
+      "sectionId": 44793776003607,
+      "title": "Wörterbuch aus Datei importieren"
+    },
+    {
+      "id": 44793654202391,
+      "sectionId": 45407497790615,
+      "title": "Spracherkennung durch Wörterbuch/Vokabular verbessern"
+    },
+    {
+      "id": 45407415928087,
+      "sectionId": 45407497790615,
+      "title": "Mehrsprachige Wörterbücher"
+    },
+    {
+      "id": 45786040357015,
+      "sectionId": 45407497790615,
+      "title": "Wörterbuch aus Datei importieren"
+    },
+    {
+      "id": 44793886426135,
+      "sectionId": 45407594549015,
+      "title": "Spracherkennung durch Wörterbuch/Vokabular verbessern"
+    },
+    {
+      "id": 45407440505111,
+      "sectionId": 45407594549015,
+      "title": "Mehrsprachige Wörterbücher"
+    },
+    {
+      "id": 45786020628247,
+      "sectionId": 45407594549015,
+      "title": "Wörterbuch aus Datei importieren"
+    }
+  ]
+}

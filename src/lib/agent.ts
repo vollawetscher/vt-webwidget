@@ -7,5 +7,5 @@ export const AGENT_ID = "agent_9001m9xj8r9wf4qvt4mthjmtqd43";
  */
 export const SERVER_LOCATION = "eu-residency" as const;
 
-export const HELP_CENTER_URL = "https://support.video.taxi/hc/de";
+export const HELP_CENTER_URL = "/";
 export const REQUEST_URL = "https://support.video.taxi/hc/de/requests/new";

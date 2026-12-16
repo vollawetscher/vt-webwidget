@@ -66,6 +66,14 @@ createServer((req, res) => {
   if (decoded.endsWith("/")) filePath = join(filePath, "index.html");
 
   if (!existsSync(filePath) || statSync(filePath).isDirectory()) {
+    const fallback = join(dist, "index.html");
+    const isPage = extname(decoded) === "" || decoded.endsWith("/");
+    if ((req.method === "GET" || req.method === "HEAD") && isPage && existsSync(fallback)) {
+      res.statusCode = 200;
+      res.setHeader("content-type", types[".html"]);
+      createReadStream(fallback).pipe(res);
+      return;
+    }
     res.statusCode = 404;
     res.setHeader("content-type", "text/plain; charset=utf-8");
     res.end("Nicht gefunden");
@@ -75,6 +83,6 @@ createServer((req, res) => {
   res.statusCode = 200;
   res.setHeader("content-type", types[extname(filePath)] || "application/octet-stream");
   createReadStream(filePath).pipe(res);
-}).listen(port, "127.0.0.1", () => {
-  console.log(`Video.Taxi Hilfe-Chat: http://127.0.0.1:${port}`);
+}).listen(port, "0.0.0.0", () => {
+  console.log(`Video.Taxi Hilfe: http://0.0.0.0:${port}`);
 });

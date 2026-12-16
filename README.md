@@ -1,6 +1,8 @@
-# Video.Taxi Hilfe-Chat
+# Video.Taxi Hilfe
 
-Einbettbarer Text-Chat für das Hilfe-Center [support.video.taxi/hc/de](https://support.video.taxi/hc/de). Die Oberfläche nutzt die Farben, die Schrift und das VIDEO.TAXI-Zeichen des Hilfe-Centers. Es ist kein ElevenLabs-Standard-Widget.
+Deutsches Hilfe-Center mit dem Text-Chat unten rechts. Die Startseite ersetzt [support.video.taxi/hc/de](https://support.video.taxi/hc/de): sie zeigt dieselben Kategorien mit Titel und Kurzbeschreibung. Jede Kategorie führt zu einer Artikelliste, jeder Artikel zeigt den öffentlich lesbaren Text. Die Texte stammen aus dem öffentlichen Zendesk-Hilfe-Center (`/api/v2/help_center/de`, Stand 16. Dezember 2026) und werden mit dieser Seite ausgeliefert. Artikeltexte werden nicht erfunden.
+
+Die Oberfläche nutzt die Farben, die Schrift und das VIDEO.TAXI-Zeichen. Die Akzentfarbe ist Orange `#EF9300`. Es ist kein ElevenLabs-Standard-Widget.
 
 Der Chat spricht nur Text, auf Deutsch, mit dem Hilfe-Agenten `agent_9001m9xj8r9wf4qvt4mthjmtqd43`. Die Verbindung läuft über die EU-Residency:
 
@@ -21,14 +23,25 @@ npm run dev
 
 Die Vorschau liegt auf [http://127.0.0.1:5173](http://127.0.0.1:5173). Der Launcher **Hilfe** sitzt unten rechts.
 
-Produktion bauen und mit der API-Route ausliefern:
+Produktion bauen und das Hilfe-Center ausliefern:
 
 ```bash
 npm run build
 npm start
 ```
 
-`npm start` dient `dist/` und `GET /api/signed-url` auf [http://127.0.0.1:4173](http://127.0.0.1:4173). Den Port setzt du mit `PORT`.
+`npm start` dient `dist/` und `GET /api/signed-url`. Der Prozess hört auf `0.0.0.0` und dem Port aus `PORT` (Standard `4173`), damit Coolify ihn per Proxy erreicht. Lokal öffnest du [http://127.0.0.1:4173](http://127.0.0.1:4173).
+
+Ausgeliefert wird:
+
+- `/` – Kategorien und der Chat-Launcher **Hilfe**
+- `/kategorie/<id>` – Abschnitte und Artikeltitel der Kategorie
+- `/artikel/<id>` – übernommener Artikeltext
+- `/suche?query=` – Suche in Titeln und Artikeltexten
+- `/embed.html`, `/embed.js`, `/einbinden.html` – Einbindung des Chats
+- `GET /api/signed-url` – signierte WebSocket-URL
+
+Adressen ohne Dateiendung fallen auf `index.html` zurück, damit Kategorie- und Artikelseiten direkt aufrufbar sind. Die Artikel-HTML liegt als Snapshot in `public/help/bodies.json`, die Übersicht in `src/help/catalog.json`.
 
 ## Umgebungsvariable
 
@@ -52,11 +65,11 @@ Das Script hängt einen iframe auf `/embed.html` unten rechts an. Auf schmalen B
 
 Der iframe spricht nur mit seinem eigenen Host. Der API-Schlüssel bleibt dort. Auf der Hilfe-Seite selbst ist kein Schlüssel nötig.
 
-Alternativ die gebaute Seite direkt verlinken: `https://<host>/` zeigt das Hilfe-Center mit demselben Chat. `https://<host>/einbinden.html` zeigt nur die Script-Einbindung.
+`https://<host>/` ist das Hilfe-Center mit demselben Chat. `https://<host>/einbinden.html` zeigt nur die Script-Einbindung.
 
 ## Skripte
 
 - `npm run dev` – Vite mit `/api/signed-url`
 - `npm run build` – Typecheck und Produktionsbuild (`index.html` und `embed.html`)
-- `npm start` – statische Dateien plus Signatur-Route
+- `npm start` – statische Dateien plus Signatur-Route, gebunden an `0.0.0.0` und `PORT`
 - `npm run preview` – Vite-Preview, ebenfalls mit Signatur-Route
