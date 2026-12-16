@@ -4,7 +4,15 @@ import {
   useConversation,
   type UseConversationOptions,
 } from "@elevenlabs/react";
-import { AGENT_ID, HELP_CENTER_URL, REQUEST_URL, SERVER_LOCATION } from "../lib/agent";
+import {
+  AGENT_ID,
+  HELP_CENTER_URL,
+  REQUEST_URL,
+  SERVER_LOCATION,
+  voiceByChoice,
+  VOICES,
+  type VoiceChoice,
+} from "../lib/agent";
 import { RichText } from "./markdown";
 import "./widget.css";
 
@@ -24,15 +32,36 @@ type Bubble = {
 type SessionMode = "public" | "signed";
 
 const sessionDefaults: UseConversationOptions = {
-  textOnly: true,
+  textOnly: false,
   serverLocation: SERVER_LOCATION,
   stripAudioTags: true,
-  overrides: {
-    conversation: {
-      textOnly: true,
-    },
-  },
 };
+
+function micDenied(message: string) {
+  return /notallowed|permission|denied|microphone|mikrofon|not found|notfound/i.test(message);
+}
+
+function MicMark({ muted }: { muted: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"
+      />
+      <path
+        d="M6.5 11a5.5 5.5 0 0 0 11 0"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path d="M12 17.5V21" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      {muted ? (
+        <path d="M5 5l14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      ) : null}
+    </svg>
+  );
+}
 
 function PlayMark({ size = 16 }: { size?: number }) {
   return (
@@ -52,6 +81,9 @@ function ChatApp({ embed }: { embed: boolean }) {
   const [draft, setDraft] = useState("");
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
   const [awaiting, setAwaiting] = useState(false);
+  const [voice, setVoice] = useState<VoiceChoice>("mann");
+  const [requestNotice, setRequestNotice] = useState(false);
+  const [micNote, setMicNote] = useState("");
   const launcherRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -59,6 +91,12 @@ function ChatApp({ embed }: { embed: boolean }) {
   const queuedRef = useRef<string | null>(null);
   const modeRef = useRef<SessionMode>("public");
   const sawFinalAgentRef = useRef(false);
+  const voiceRef = useRef<VoiceChoice>("mann");
+  const textOnlyRef = useRef(false);
+  const openRef = useRef(false);
+  const beginRef = useRef<(preferSigned: boolean) => void>(() => {});
+  voiceRef.current = voice;
+  openRef.current = open;
 
   const conversation = useConversation({
     onMessage: (payload) => {
@@ -113,26 +151,51 @@ function ChatApp({ embed }: { embed: boolean }) {
       }
       setAwaiting(false);
     },
-    onError: () => {
+    onError: (message) => {
       setAwaiting(false);
+      const text = typeof message === "string" ? message : "";
+      if (!textOnlyRef.current && micDenied(text)) {
+        textOnlyRef.current = true;
+        setMicNote("Mikrofon nicht verfügbar. Du kannst weiter schreiben.");
+        if (openRef.current) {
+          window.setTimeout(() => beginRef.current(modeRef.current === "signed"), 0);
+        }
+      }
     },
   });
 
-  const { status, message: statusMessage, isSpeaking, startSession, endSession, sendUserMessage, sendUserActivity } =
-    conversation;
+  const {
+    status,
+    message: statusMessage,
+    isSpeaking,
+    isMuted,
+    setMuted,
+    startSession,
+    endSession,
+    sendUserMessage,
+    sendUserActivity,
+  } = conversation;
 
   const begin = useCallback(
     (preferSigned: boolean) => {
-      if (status === "connected" || status === "connecting") return;
+      const sessionConfig = () => {
+        const textOnly = textOnlyRef.current;
+        const voiceId = voiceByChoice(voiceRef.current).voiceId;
+        return {
+          connectionType: "websocket" as const,
+          textOnly,
+          serverLocation: SERVER_LOCATION,
+          overrides: textOnly
+            ? { conversation: { textOnly: true as const } }
+            : { conversation: { textOnly: false as const }, tts: { voiceId } },
+        };
+      };
 
       const startPublic = () => {
         modeRef.current = "public";
         startSession({
           agentId: AGENT_ID,
-          connectionType: "websocket",
-          textOnly: true,
-          serverLocation: SERVER_LOCATION,
-          overrides: { conversation: { textOnly: true } },
+          ...sessionConfig(),
         });
       };
 
@@ -155,20 +218,16 @@ function ChatApp({ embed }: { embed: boolean }) {
           modeRef.current = "signed";
           startSession({
             signedUrl,
-            connectionType: "websocket",
-            textOnly: true,
-            serverLocation: SERVER_LOCATION,
-            overrides: { conversation: { textOnly: true } },
+            ...sessionConfig(),
           });
         })
         .catch(() => {
           startPublic();
         });
     },
-    [startSession, status],
+    [startSession],
   );
 
-  const beginRef = useRef(begin);
   beginRef.current = begin;
 
   useEffect(() => {
@@ -213,8 +272,7 @@ function ChatApp({ embed }: { embed: boolean }) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setOpen(false);
-        launcherRef.current?.focus();
+        closePanel();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -243,11 +301,32 @@ function ChatApp({ embed }: { embed: boolean }) {
     window.setTimeout(() => begin(true), 0);
   };
 
+  const closePanel = () => {
+    setOpen(false);
+    endSession();
+    launcherRef.current?.focus();
+  };
+
+  const chooseVoice = (next: VoiceChoice) => {
+    if (next === voiceRef.current) return;
+    voiceRef.current = next;
+    setVoice(next);
+    if (!openRef.current) return;
+    endSession();
+    window.setTimeout(() => beginRef.current(true), 0);
+  };
+
   const waitingForUser = !bubbles.some((bubble) => bubble.role === "user");
 
   const statusLabel =
     status === "connected"
-      ? "Verbunden"
+      ? isSpeaking
+        ? "Spricht"
+        : textOnlyRef.current
+          ? "Verbunden"
+          : isMuted
+            ? "Mikrofon aus"
+            : "Hört zu"
       : status === "connecting"
         ? "Verbindung wird hergestellt …"
         : status === "error"
@@ -272,7 +351,7 @@ function ChatApp({ embed }: { embed: boolean }) {
           aria-labelledby={titleId}
         >
           <header className="vt-header">
-            <a href={HELP_CENTER_URL} target="_blank" rel="noopener noreferrer">
+            <a className="vt-brand" href={HELP_CENTER_URL} target="_blank" rel="noopener noreferrer">
               <img className="vt-logo" src="/brand/logo.svg" alt="VIDEO.TAXI" />
             </a>
             <div className="vt-heading">
@@ -281,15 +360,41 @@ function ChatApp({ embed }: { embed: boolean }) {
                 {statusLabel}
               </p>
             </div>
+            <div className="vt-voices" role="group" aria-label="Stimme">
+              {VOICES.map((item) => (
+                <button
+                  key={item.id}
+                  className={voice === item.id ? "vt-voice vt-voice--on" : "vt-voice"}
+                  type="button"
+                  aria-pressed={voice === item.id}
+                  onClick={() => chooseVoice(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <button
+              className={isMuted ? "vt-icon-button vt-mic vt-mic--off" : "vt-icon-button vt-mic"}
+              type="button"
+              aria-pressed={isMuted}
+              aria-label={isMuted ? "Mikrofon einschalten" : "Mikrofon stummschalten"}
+              disabled={status !== "connected" || textOnlyRef.current}
+              onClick={() => {
+                try {
+                  setMuted(!isMuted);
+                } catch {
+                  setMicNote("Mikrofon nicht verfügbar. Du kannst weiter schreiben.");
+                }
+              }}
+            >
+              <MicMark muted={isMuted} />
+            </button>
             <button
               ref={closeRef}
-              className="vt-icon-button"
+              className="vt-icon-button vt-close"
               type="button"
               aria-label="Chat schließen"
-              onClick={() => {
-                setOpen(false);
-                launcherRef.current?.focus();
-              }}
+              onClick={closePanel}
             >
               <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
                 <path
@@ -337,11 +442,16 @@ function ChatApp({ embed }: { embed: boolean }) {
                   </li>
                 ))}
                 {(awaiting || isSpeaking) && bubbles[bubbles.length - 1]?.role !== "agent" ? (
-                  <li className="vt-typing">Hilfe schreibt …</li>
+                  <li className="vt-typing">{isSpeaking ? "Hilfe spricht …" : "Hilfe schreibt …"}</li>
                 ) : null}
               </ol>
             ) : null}
-            {status === "error" ? (
+            {micNote ? (
+              <p className="vt-note" role="status">
+                {micNote}
+              </p>
+            ) : null}
+            {status === "error" && !micNote ? (
               <div className="vt-error" role="alert">
                 <p>
                   Der Chat ist gerade nicht erreichbar.
@@ -381,11 +491,27 @@ function ChatApp({ embed }: { embed: boolean }) {
               Senden
             </button>
           </form>
+          {requestNotice ? (
+            <p className="vt-pending" role="status">
+              Anfrage einreichen muss noch gebaut werden. Ein Formular für Anfragen gibt es hier noch
+              nicht.
+              <button type="button" onClick={() => setRequestNotice(false)}>
+                Hinweis schließen
+              </button>
+            </p>
+          ) : null}
           <footer className="vt-footer">
             <button className="vt-text-link vt-ghost" type="button" onClick={restart}>
               Neues Gespräch
             </button>
-            <a className="vt-text-link" href={REQUEST_URL} target="_blank" rel="noopener noreferrer">
+            <a
+              className="vt-text-link"
+              href={REQUEST_URL}
+              onClick={(event) => {
+                event.preventDefault();
+                setRequestNotice(true);
+              }}
+            >
               Anfrage einreichen
             </a>
           </footer>

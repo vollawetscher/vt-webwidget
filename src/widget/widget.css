@@ -60,6 +60,8 @@
 
 .vt-launcher:focus-visible,
 .vt-icon-button:focus-visible,
+.vt-voice:focus-visible,
+.vt-pending button:focus-visible,
 .vt-send:focus-visible,
 .vt-chip:focus-visible,
 .vt-composer input:focus-visible,
@@ -90,13 +92,38 @@
 }
 
 .vt-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "brand title mic close"
+    "voices voices voices voices";
   align-items: center;
-  gap: 12px;
+  gap: 4px 8px;
   min-height: 71px;
-  padding: 10px 12px 10px 16px;
+  padding: 8px 8px 8px 16px;
   border-bottom: 1px solid var(--vt-line);
   background: var(--vt-paper);
+}
+
+.vt-brand {
+  grid-area: brand;
+}
+
+.vt-heading {
+  grid-area: title;
+}
+
+.vt-mic {
+  grid-area: mic;
+}
+
+.vt-close {
+  grid-area: close;
+}
+
+.vt-voices {
+  grid-area: voices;
+  justify-self: end;
 }
 
 .vt-logo {
@@ -147,6 +174,45 @@
 
 .vt-icon-button:hover {
   background: rgba(239, 147, 0, 0.16);
+}
+
+.vt-voices {
+  display: inline-flex;
+  border: 1px solid var(--vt-orange);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.vt-voice {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: var(--vt-paper);
+  color: var(--vt-orange-deep);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vt-voice + .vt-voice {
+  border-left: 1px solid var(--vt-orange);
+}
+
+.vt-voice--on,
+.vt-voice:hover,
+.vt-voice:focus-visible {
+  background: var(--vt-orange);
+  color: var(--vt-ink);
+}
+
+.vt-mic--off {
+  color: #8c232c;
+}
+
+.vt-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .vt-log {
@@ -353,6 +419,37 @@
 .vt-chip:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+.vt-note,
+.vt-pending {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 12px 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--vt-orange);
+  border-radius: 4px;
+  background: var(--vt-wash);
+  color: var(--vt-ink);
+  font-size: 13px;
+}
+
+.vt-pending button,
+.vt-note button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--vt-orange);
+  border-radius: 4px;
+  background: var(--vt-paper);
+  color: var(--vt-orange-deep);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .vt-footer {

@@ -76,6 +76,12 @@ function onDocumentClick(event: globalThis.MouseEvent) {
 }
 
 function Shell({ children, searchQuery }: { children: ReactNode; searchQuery?: string }) {
+  const [pending, setPending] = useState<null | "login" | "request">(null);
+  const pendingText =
+    pending === "login"
+      ? "Anmelden muss noch gebaut werden. Eine Anmeldung gibt es hier noch nicht."
+      : "Anfrage einreichen muss noch gebaut werden. Ein Formular für Anfragen gibt es hier noch nicht.";
+
   return (
     <>
       <a className="hc-skip" href="#main-content">
@@ -86,12 +92,34 @@ function Shell({ children, searchQuery }: { children: ReactNode; searchQuery?: s
           <img src="/brand/logo.svg" alt="Video.Taxi Hilfe" />
         </a>
         <nav className="hc-nav" aria-label="Hilfe-Center">
-          <a href="https://support.video.taxi/hc/de/requests/new">Anfrage einreichen</a>
-          <a href="https://support.video.taxi/hc/de/signin?return_to=https%3A%2F%2Fsupport.video.taxi%2Fhc%2Fde">
+          <a
+            href="https://support.video.taxi/hc/de/requests/new"
+            onClick={(event) => {
+              event.preventDefault();
+              setPending("request");
+            }}
+          >
+            Anfrage einreichen
+          </a>
+          <a
+            href="https://support.video.taxi/hc/de/signin?return_to=https%3A%2F%2Fsupport.video.taxi%2Fhc%2Fde"
+            onClick={(event) => {
+              event.preventDefault();
+              setPending("login");
+            }}
+          >
             Anmelden
           </a>
         </nav>
       </header>
+      {pending ? (
+        <div className="hc-pending" role="status">
+          <p>{pendingText}</p>
+          <button type="button" onClick={() => setPending(null)}>
+            Hinweis schließen
+          </button>
+        </div>
+      ) : null}
       {searchQuery !== undefined ? (
         <div className="hc-searchbar">
           <SearchForm key={searchQuery} query={searchQuery} />

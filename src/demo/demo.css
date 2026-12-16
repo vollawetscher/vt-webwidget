@@ -70,6 +70,43 @@ a:hover {
   color: #895400;
 }
 
+.hc-pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 12px 5%;
+  background: #fff8ed;
+  border-bottom: 1px solid #ef9300;
+  color: #1a1a1a;
+}
+
+.hc-pending p {
+  margin: 0;
+  font-weight: 650;
+}
+
+.hc-pending button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #ef9300;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #895400;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hc-pending button:focus-visible {
+  outline: 3px solid #0f3554;
+  outline-offset: 2px;
+}
+
 .hc-hero {
   background-color: #0a0a0a;
   background-image:

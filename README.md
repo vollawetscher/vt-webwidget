@@ -4,7 +4,7 @@ Deutsches Hilfe-Center mit dem Text-Chat unten rechts. Die Startseite ersetzt [s
 
 Die Oberfläche nutzt die Farben, die Schrift und das VIDEO.TAXI-Zeichen. Die Akzentfarbe ist Orange `#EF9300`. Es ist kein ElevenLabs-Standard-Widget.
 
-Der Chat spricht nur Text, auf Deutsch, mit dem Hilfe-Agenten `agent_9001m9xj8r9wf4qvt4mthjmtqd43`. Die Verbindung läuft über die EU-Residency:
+Der Chat bleibt per Text bedienbar und kann zusätzlich zuhören und sprechen, auf Deutsch, mit dem Hilfe-Agenten `agent_9001m9xj8r9wf4qvt4mthjmtqd43`. Im Widget schalten **Frau** und **Mann** die Stimme um (Rachel `21m00Tcm4TlvDq8ikWAM`, Eric `cjVigY5qzO86Huf0OWal`). Die Verbindung läuft über die EU-Residency:
 
 - React-SDK: `serverLocation: "eu-residency"` (das SDK verbindet sich mit `wss://api.eu.residency.elevenlabs.io`)
 - Signierte URL, nur auf dem Server: `GET https://api.eu.residency.elevenlabs.io/v1/convai/conversation/get-signed-url`
@@ -51,7 +51,7 @@ Adressen ohne Dateiendung fallen auf `index.html` zurück, damit Kategorie- und 
 
 Ohne Schlüssel antwortet `/api/signed-url` mit HTTP 503. Das Widget fällt dann auf die öffentliche Agent-ID zurück. In dieser Umgebung war `ELEVENLABS_API_KEY` nicht gesetzt, eine signierte URL wurde nicht erzeugt, und die Text-Sitzung lief trotzdem über die öffentliche Agent-ID auf `wss://api.eu.residency.elevenlabs.io`. Sobald der Agent Authentifizierung verlangt, startet ohne Schlüssel keine Sitzung. Lege den Schlüssel dann in `.env` ab und starte den Server neu. Den Schlüssel nicht committen.
 
-Damit der Chat erzwungen text-only startet, muss der Agent das Conversation-Override `textOnly` erlauben oder selbst auf Text-only stehen. Die Oberfläche fragt nie nach dem Mikrofon.
+Die Sitzung startet mit Sprache: der Agent hört über das Mikrofon und spielt die Antwort ab. Der Textchat bleibt. **Frau** und **Mann** setzen das erlaubte Voice-Override. Lehnt der Browser das Mikrofon ab, bleibt der Textchat nutzbar. **Anmelden** und **Anfrage einreichen** bleiben sichtbar und erklären, dass beides noch gebaut werden muss.
 
 ## Auf support.video.taxi einbetten
 
