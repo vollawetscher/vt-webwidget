@@ -61,6 +61,7 @@
 .vt-launcher:focus-visible,
 .vt-icon-button:focus-visible,
 .vt-voice:focus-visible,
+.vt-speak:focus-visible,
 .vt-pending button:focus-visible,
 .vt-send:focus-visible,
 .vt-chip:focus-visible,
@@ -121,9 +122,13 @@
   grid-area: close;
 }
 
-.vt-voices {
+.vt-toolbar {
   grid-area: voices;
-  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .vt-logo {
@@ -204,6 +209,42 @@
 .vt-voice:focus-visible {
   background: var(--vt-orange);
   color: var(--vt-ink);
+}
+
+.vt-speak {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--vt-orange);
+  border-radius: 4px;
+  background: var(--vt-orange);
+  color: var(--vt-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.vt-speak:hover:not(:disabled),
+.vt-speak:focus-visible {
+  background: var(--vt-orange-deep);
+  color: #fff;
+}
+
+.vt-speak--on {
+  background: var(--vt-paper);
+  color: var(--vt-orange-deep);
+}
+
+.vt-speak--on:hover:not(:disabled),
+.vt-speak--on:focus-visible {
+  background: var(--vt-wash);
+  color: var(--vt-orange-deep);
+}
+
+.vt-speak:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .vt-mic--off {

@@ -51,7 +51,7 @@ Adressen ohne Dateiendung fallen auf `index.html` zurück, damit Kategorie- und 
 
 Ohne Schlüssel antwortet `/api/signed-url` mit HTTP 503. Das Widget fällt dann auf die öffentliche Agent-ID zurück. In dieser Umgebung war `ELEVENLABS_API_KEY` nicht gesetzt, eine signierte URL wurde nicht erzeugt, und die Text-Sitzung lief trotzdem über die öffentliche Agent-ID auf `wss://api.eu.residency.elevenlabs.io`. Sobald der Agent Authentifizierung verlangt, startet ohne Schlüssel keine Sitzung. Lege den Schlüssel dann in `.env` ab und starte den Server neu. Den Schlüssel nicht committen.
 
-Die Sitzung startet mit Sprache: der Agent hört über das Mikrofon und spielt die Antwort ab. Der Textchat bleibt. **Frau** und **Mann** setzen das erlaubte Voice-Override. Lehnt der Browser das Mikrofon ab, bleibt der Textchat nutzbar. **Anmelden** und **Anfrage einreichen** bleiben sichtbar und erklären, dass beides noch gebaut werden muss.
+Die Sitzung startet als Text. **Stimme starten** schaltet Mikrofon und gesprochene Antworten ein; nur dieser Knopf fragt das Mikrofon ab. **Frau** und **Mann** gelten, sobald die Stimme an ist. Voreingestellt ist **Mann** (Eric). Lehnt der Browser das Mikrofon ab, bleibt der Textchat nutzbar und der Hinweis „Mikrofon nicht verfügbar. Du kannst weiter schreiben.“ **Anmelden** und **Anfrage einreichen** bleiben sichtbar und erklären, dass beides noch gebaut werden muss.
 
 ## Auf support.video.taxi einbetten
 

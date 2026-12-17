@@ -32,13 +32,15 @@ type Bubble = {
 type SessionMode = "public" | "signed";
 
 const sessionDefaults: UseConversationOptions = {
-  textOnly: false,
+  textOnly: true,
   serverLocation: SERVER_LOCATION,
   stripAudioTags: true,
 };
 
 function micDenied(message: string) {
-  return /notallowed|permission|denied|microphone|mikrofon|not found|notfound/i.test(message);
+  return /notallowed|not allowed|permission|denied|microphone|mikrofon|not found|notfound/i.test(
+    message,
+  );
 }
 
 function MicMark({ muted }: { muted: boolean }) {
@@ -82,6 +84,7 @@ function ChatApp({ embed }: { embed: boolean }) {
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
   const [awaiting, setAwaiting] = useState(false);
   const [voice, setVoice] = useState<VoiceChoice>("mann");
+  const [voiceOn, setVoiceOn] = useState(false);
   const [requestNotice, setRequestNotice] = useState(false);
   const [micNote, setMicNote] = useState("");
   const launcherRef = useRef<HTMLButtonElement>(null);
@@ -92,7 +95,7 @@ function ChatApp({ embed }: { embed: boolean }) {
   const modeRef = useRef<SessionMode>("public");
   const sawFinalAgentRef = useRef(false);
   const voiceRef = useRef<VoiceChoice>("mann");
-  const textOnlyRef = useRef(false);
+  const voiceOnRef = useRef(false);
   const openRef = useRef(false);
   const beginRef = useRef<(preferSigned: boolean) => void>(() => {});
   voiceRef.current = voice;
@@ -154,8 +157,9 @@ function ChatApp({ embed }: { embed: boolean }) {
     onError: (message) => {
       setAwaiting(false);
       const text = typeof message === "string" ? message : "";
-      if (!textOnlyRef.current && micDenied(text)) {
-        textOnlyRef.current = true;
+      if (voiceOnRef.current && micDenied(text)) {
+        voiceOnRef.current = false;
+        setVoiceOn(false);
         setMicNote("Mikrofon nicht verfügbar. Du kannst weiter schreiben.");
         if (openRef.current) {
           window.setTimeout(() => beginRef.current(modeRef.current === "signed"), 0);
@@ -179,7 +183,7 @@ function ChatApp({ embed }: { embed: boolean }) {
   const begin = useCallback(
     (preferSigned: boolean) => {
       const sessionConfig = () => {
-        const textOnly = textOnlyRef.current;
+        const textOnly = !voiceOnRef.current;
         const voiceId = voiceByChoice(voiceRef.current).voiceId;
         return {
           connectionType: "websocket" as const,
@@ -232,6 +236,9 @@ function ChatApp({ embed }: { embed: boolean }) {
 
   useEffect(() => {
     if (!open) return;
+    voiceOnRef.current = false;
+    setVoiceOn(false);
+    setMicNote("");
     let cancelled = false;
     const timer = window.setTimeout(() => {
       if (!cancelled) beginRef.current(true);
@@ -302,6 +309,9 @@ function ChatApp({ embed }: { embed: boolean }) {
   };
 
   const closePanel = () => {
+    voiceOnRef.current = false;
+    setVoiceOn(false);
+    setMicNote("");
     setOpen(false);
     endSession();
     launcherRef.current?.focus();
@@ -311,7 +321,24 @@ function ChatApp({ embed }: { embed: boolean }) {
     if (next === voiceRef.current) return;
     voiceRef.current = next;
     setVoice(next);
-    if (!openRef.current) return;
+    if (!openRef.current || !voiceOnRef.current) return;
+    endSession();
+    window.setTimeout(() => beginRef.current(true), 0);
+  };
+
+  const startVoice = () => {
+    if (voiceOnRef.current || status === "connecting") return;
+    setMicNote("");
+    voiceOnRef.current = true;
+    setVoiceOn(true);
+    endSession();
+    window.setTimeout(() => beginRef.current(true), 0);
+  };
+
+  const stopVoice = () => {
+    if (!voiceOnRef.current || status === "connecting") return;
+    voiceOnRef.current = false;
+    setVoiceOn(false);
     endSession();
     window.setTimeout(() => beginRef.current(true), 0);
   };
@@ -322,11 +349,11 @@ function ChatApp({ embed }: { embed: boolean }) {
     status === "connected"
       ? isSpeaking
         ? "Spricht"
-        : textOnlyRef.current
-          ? "Verbunden"
-          : isMuted
+        : voiceOn
+          ? isMuted
             ? "Mikrofon aus"
             : "Hört zu"
+          : "Verbunden"
       : status === "connecting"
         ? "Verbindung wird hergestellt …"
         : status === "error"
@@ -360,35 +387,53 @@ function ChatApp({ embed }: { embed: boolean }) {
                 {statusLabel}
               </p>
             </div>
-            <div className="vt-voices" role="group" aria-label="Stimme">
-              {VOICES.map((item) => (
-                <button
-                  key={item.id}
-                  className={voice === item.id ? "vt-voice vt-voice--on" : "vt-voice"}
-                  type="button"
-                  aria-pressed={voice === item.id}
-                  onClick={() => chooseVoice(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <button
-              className={isMuted ? "vt-icon-button vt-mic vt-mic--off" : "vt-icon-button vt-mic"}
-              type="button"
-              aria-pressed={isMuted}
-              aria-label={isMuted ? "Mikrofon einschalten" : "Mikrofon stummschalten"}
-              disabled={status !== "connected" || textOnlyRef.current}
-              onClick={() => {
-                try {
-                  setMuted(!isMuted);
-                } catch {
-                  setMicNote("Mikrofon nicht verfügbar. Du kannst weiter schreiben.");
+            <div className="vt-toolbar">
+              <div className="vt-voices" role="group" aria-label="Stimme">
+                {VOICES.map((item) => (
+                  <button
+                    key={item.id}
+                    className={voice === item.id ? "vt-voice vt-voice--on" : "vt-voice"}
+                    type="button"
+                    aria-pressed={voice === item.id}
+                    onClick={() => chooseVoice(item.id)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <button
+                className={voiceOn ? "vt-speak vt-speak--on" : "vt-speak"}
+                type="button"
+                aria-pressed={voiceOn}
+                disabled={status === "connecting"}
+                title={
+                  voiceOn
+                    ? "Sprachverbindung beenden und nur schreiben"
+                    : "Mikrofon einschalten und Antworten vorlesen"
                 }
-              }}
-            >
-              <MicMark muted={isMuted} />
-            </button>
+                onClick={() => (voiceOn ? stopVoice() : startVoice())}
+              >
+                {voiceOn ? "Stimme beenden" : "Stimme starten"}
+              </button>
+            </div>
+            {voiceOn ? (
+              <button
+                className={isMuted ? "vt-icon-button vt-mic vt-mic--off" : "vt-icon-button vt-mic"}
+                type="button"
+                aria-pressed={isMuted}
+                aria-label={isMuted ? "Mikrofon einschalten" : "Mikrofon stummschalten"}
+                disabled={status !== "connected"}
+                onClick={() => {
+                  try {
+                    setMuted(!isMuted);
+                  } catch {
+                    setMicNote("Mikrofon nicht verfügbar. Du kannst weiter schreiben.");
+                  }
+                }}
+              >
+                <MicMark muted={isMuted} />
+              </button>
+            ) : null}
             <button
               ref={closeRef}
               className="vt-icon-button vt-close"
