@@ -53,6 +53,8 @@ Ohne Schlüssel antwortet `/api/signed-url` mit HTTP 503. Das Widget fällt dann
 
 Die Sitzung startet als Text. **Stimme starten** schaltet Mikrofon und gesprochene Antworten ein; nur dieser Knopf fragt das Mikrofon ab. **Frau** und **Mann** gelten, sobald die Stimme an ist. Voreingestellt ist **Mann** (Eric). Lehnt der Browser das Mikrofon ab, bleibt der Textchat nutzbar und der Hinweis „Mikrofon nicht verfügbar. Du kannst weiter schreiben.“ **Anmelden** und **Anfrage einreichen** bleiben sichtbar und erklären, dass beides noch gebaut werden muss.
 
+Der Chat öffnet sich mit der festen Begrüßung und den Vorschlägen, ohne eine ElevenLabs-Sitzung anzulegen. Die Sitzung startet erst mit der ersten Nachricht, einem Vorschlag oder mit **Stimme starten**. Eine vor dem Verbindungsaufbau gesendete Nachricht bleibt in der Warteschlange und geht raus, sobald die Verbindung steht. Schließen beendet die Sitzung. Nach 10 Minuten ohne gesendete Nachricht, Tippen oder Antwort endet die Sitzung ebenfalls; der Verlauf bleibt sichtbar, und der Status sagt, dass das Gespräch wegen Inaktivität beendet wurde. Die nächste Nachricht oder **Stimme starten** beginnt dann eine neue Sitzung.
+
 ## Auf support.video.taxi einbetten
 
 Das Widget als iframe einbinden, damit das Zendesk-CSS es nicht überschreibt. Auf dem Host, der dieses Projekt ausliefert:
