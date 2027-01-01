@@ -47,6 +47,10 @@ function micDenied(message: string) {
   );
 }
 
+function isOpeningGreeting(text: string) {
+  return /hallo,\s*hier ist der video\.?\s*taxi support-assistent/i.test(text);
+}
+
 function MicMark({ muted }: { muted: boolean }) {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -105,6 +109,15 @@ function ChatApp({ embed }: { embed: boolean }) {
   const beginRef = useRef<(preferSigned: boolean) => void>(() => {});
   const hideOpeningGreetingRef = useRef(false);
   const greetingStreamRef = useRef<string | null>(null);
+  const firstAgentOfSessionRef = useRef(false);
+  const muteGreetingAudioRef = useRef(false);
+  const greetingSpeechStartedRef = useRef(false);
+  const greetingMuteTimerRef = useRef<number | null>(null);
+  const bubblesRef = useRef<Bubble[]>([]);
+  const conversationRef = useRef<{ setVolume: (options: { volume: number }) => void } | null>(
+    null,
+  );
+  const setVolumeRef = useRef<(options: { volume: number }) => void>(() => {});
   const sessionWantedRef = useRef(false);
   const startingRef = useRef(false);
   const beginIdRef = useRef(0);
@@ -117,6 +130,74 @@ function ChatApp({ embed }: { embed: boolean }) {
   voiceRef.current = voice;
   openRef.current = open;
   awaitingRef.current = awaiting;
+  bubblesRef.current = bubbles;
+
+  const conversationHasUserTurn = () =>
+    bubblesRef.current.some((bubble) => bubble.role === "user") || queuedRef.current.length > 0;
+
+  const clearGreetingMuteTimer = () => {
+    if (greetingMuteTimerRef.current != null) {
+      window.clearTimeout(greetingMuteTimerRef.current);
+      greetingMuteTimerRef.current = null;
+    }
+  };
+
+  const applyGreetingMute = () => {
+    if (!muteGreetingAudioRef.current) return;
+    try {
+      setVolumeRef.current({ volume: 0 });
+    } catch {
+      /* Die Sitzung ist beim Verbinden noch nicht bereit. */
+    }
+  };
+
+  const restoreGreetingAudio = () => {
+    if (!muteGreetingAudioRef.current) return;
+    muteGreetingAudioRef.current = false;
+    greetingSpeechStartedRef.current = false;
+    clearGreetingMuteTimer();
+    try {
+      conversationRef.current?.setVolume({ volume: 1 });
+    } catch {
+      /* Die Sitzung kann schon beendet sein. */
+    }
+  };
+
+  const releaseGreetingMuteWhenSilent = () => {
+    if (!muteGreetingAudioRef.current) return;
+    if (speakingRef.current) {
+      greetingSpeechStartedRef.current = true;
+      applyGreetingMute();
+      return;
+    }
+    if (greetingSpeechStartedRef.current) restoreGreetingAudio();
+  };
+
+  const armGreetingPolicy = (allowFreshGreeting: boolean) => {
+    const suppress = !allowFreshGreeting || conversationHasUserTurn();
+    hideOpeningGreetingRef.current = suppress;
+    greetingStreamRef.current = null;
+    firstAgentOfSessionRef.current = true;
+    if (suppress && voiceOnRef.current) {
+      muteGreetingAudioRef.current = true;
+      greetingSpeechStartedRef.current = false;
+      applyGreetingMute();
+      clearGreetingMuteTimer();
+      greetingMuteTimerRef.current = window.setTimeout(() => {
+        greetingMuteTimerRef.current = null;
+        if (!speakingRef.current) restoreGreetingAudio();
+      }, 8000);
+      return;
+    }
+    restoreGreetingAudio();
+  };
+
+  const shouldDropOpeningGreeting = (text: string, eventId?: number) => {
+    const userAsked = conversationHasUserTurn();
+    if (!hideOpeningGreetingRef.current && !userAsked) return false;
+    if (eventId === FIRST_MESSAGE_EVENT_ID) return true;
+    return isOpeningGreeting(text);
+  };
 
   const clearIdleTimer = () => {
     if (idleTimerRef.current != null) {
@@ -154,17 +235,23 @@ function ChatApp({ embed }: { embed: boolean }) {
   };
 
   const conversation = useConversation({
+    onConnect: () => {
+      applyGreetingMute();
+    },
     onMessage: (payload) => {
       const role = payload.role === "user" ? "user" : "agent";
       const text = payload.message?.trim();
       if (!text) return;
       if (role === "agent") {
         bumpActivity();
-        if (hideOpeningGreetingRef.current && payload.event_id === FIRST_MESSAGE_EVENT_ID) {
+        if (shouldDropOpeningGreeting(text, payload.event_id)) {
           greetingStreamRef.current = null;
+          firstAgentOfSessionRef.current = false;
+          applyGreetingMute();
           return;
         }
         hideOpeningGreetingRef.current = false;
+        firstAgentOfSessionRef.current = false;
         sawFinalAgentRef.current = true;
         setAwaiting(false);
       } else {
@@ -190,19 +277,24 @@ function ChatApp({ embed }: { embed: boolean }) {
     onAgentChatResponsePart: (part) => {
       bumpActivity();
       const id = `agent-${part.response_id ?? part.event_id}`;
-      if (hideOpeningGreetingRef.current) {
+      if (hideOpeningGreetingRef.current || conversationHasUserTurn()) {
         const greetingId = greetingStreamRef.current;
         const isGreetingPart =
           part.event_id === FIRST_MESSAGE_EVENT_ID ||
           greetingId === id ||
-          (greetingId == null && part.event_id == null);
+          shouldDropOpeningGreeting(part.text ?? "", part.event_id);
         if (isGreetingPart) {
           greetingStreamRef.current = id;
-          if (part.type === "stop") greetingStreamRef.current = null;
+          if (part.type === "stop") {
+            greetingStreamRef.current = null;
+            firstAgentOfSessionRef.current = false;
+            applyGreetingMute();
+          }
           return;
         }
         hideOpeningGreetingRef.current = false;
         greetingStreamRef.current = null;
+        firstAgentOfSessionRef.current = false;
       }
       if (part.type === "start") {
         sawFinalAgentRef.current = false;
@@ -238,6 +330,7 @@ function ChatApp({ embed }: { embed: boolean }) {
         setVoiceOn(false);
         setMicNote("Mikrofon nicht verfügbar. Du kannst weiter schreiben.");
         if (openRef.current && sessionWantedRef.current) {
+          armGreetingPolicy(false);
           window.setTimeout(() => beginRef.current(modeRef.current === "signed"), 0);
         }
       }
@@ -254,8 +347,11 @@ function ChatApp({ embed }: { embed: boolean }) {
     endSession,
     sendUserMessage,
     sendUserActivity,
+    setVolume,
   } = conversation;
 
+  conversationRef.current = { setVolume };
+  setVolumeRef.current = setVolume;
   statusRef.current = status;
   speakingRef.current = isSpeaking;
 
@@ -284,6 +380,13 @@ function ChatApp({ embed }: { embed: boolean }) {
           agentId: AGENT_ID,
           ...sessionConfig(),
         });
+        if (muteGreetingAudioRef.current) {
+          try {
+            setVolume({ volume: 0 });
+          } catch {
+            /* onConnect setzt die Lautstärke erneut. */
+          }
+        }
       };
 
       if (!preferSigned) {
@@ -308,13 +411,20 @@ function ChatApp({ embed }: { embed: boolean }) {
             signedUrl,
             ...sessionConfig(),
           });
+          if (muteGreetingAudioRef.current) {
+            try {
+              setVolume({ volume: 0 });
+            } catch {
+              /* onConnect setzt die Lautstärke erneut. */
+            }
+          }
         })
         .catch(() => {
           if (beginId !== beginIdRef.current || !sessionWantedRef.current) return;
           startPublic();
         });
     },
-    [startSession],
+    [startSession, setVolume],
   );
 
   beginRef.current = begin;
@@ -325,6 +435,9 @@ function ChatApp({ embed }: { embed: boolean }) {
     beginIdRef.current += 1;
     hideOpeningGreetingRef.current = false;
     greetingStreamRef.current = null;
+    firstAgentOfSessionRef.current = false;
+    restoreGreetingAudio();
+    clearGreetingMuteTimer();
     queuedRef.current = [];
     clearIdleTimer();
     endSession();
@@ -364,8 +477,13 @@ function ChatApp({ embed }: { embed: boolean }) {
   }, [status]);
 
   useEffect(() => {
-    if (isSpeaking) bumpActivity();
-    else if (status === "connected") scheduleIdleCheck();
+    if (isSpeaking) {
+      bumpActivity();
+      releaseGreetingMuteWhenSilent();
+      return;
+    }
+    releaseGreetingMuteWhenSilent();
+    if (status === "connected") scheduleIdleCheck();
   }, [isSpeaking, status]);
 
   useEffect(() => {
@@ -374,7 +492,9 @@ function ChatApp({ embed }: { embed: boolean }) {
   }, [awaiting, status]);
 
   useEffect(() => {
-    if (status !== "connected" || queuedRef.current.length === 0) return;
+    if (status !== "connected") return;
+    applyGreetingMute();
+    if (queuedRef.current.length === 0) return;
     const pending = queuedRef.current;
     queuedRef.current = [];
     for (const text of pending) sendUserMessage(text);
@@ -411,7 +531,13 @@ function ChatApp({ embed }: { embed: boolean }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  useEffect(() => () => clearIdleTimer(), []);
+  useEffect(
+    () => () => {
+      clearIdleTimer();
+      clearGreetingMuteTimer();
+    },
+    [],
+  );
 
   const submitText = (raw: string) => {
     const text = raw.trim();
@@ -422,11 +548,11 @@ function ChatApp({ embed }: { embed: boolean }) {
     bumpActivity();
     if (status !== "connected") {
       queuedRef.current = [...queuedRef.current, text];
-      hideOpeningGreetingRef.current = true;
-      greetingStreamRef.current = null;
+      armGreetingPolicy(false);
       if (status !== "connecting" && !startingRef.current) begin(true);
       return;
     }
+    if (firstAgentOfSessionRef.current) armGreetingPolicy(false);
     sendUserMessage(text);
     setAwaiting(true);
   };
@@ -466,6 +592,7 @@ function ChatApp({ embed }: { embed: boolean }) {
     if (status !== "connected" && status !== "connecting") return;
     stopSession();
     sessionWantedRef.current = true;
+    armGreetingPolicy(false);
     window.setTimeout(() => beginRef.current(true), 0);
   };
 
@@ -473,16 +600,16 @@ function ChatApp({ embed }: { embed: boolean }) {
     if (voiceOnRef.current || status === "connecting" || startingRef.current) return;
     setMicNote("");
     setIdleEnded(false);
-    hideOpeningGreetingRef.current = false;
-    greetingStreamRef.current = null;
     voiceOnRef.current = true;
     setVoiceOn(true);
     if (status === "connected") {
       stopSession();
       sessionWantedRef.current = true;
+      armGreetingPolicy(false);
       window.setTimeout(() => beginRef.current(true), 0);
       return;
     }
+    armGreetingPolicy(!conversationHasUserTurn());
     begin(true);
   };
 
@@ -493,13 +620,14 @@ function ChatApp({ embed }: { embed: boolean }) {
     if (status !== "connected") return;
     stopSession();
     sessionWantedRef.current = true;
+    armGreetingPolicy(false);
     window.setTimeout(() => beginRef.current(true), 0);
   };
 
   const waitingForUser = !bubbles.some((bubble) => bubble.role === "user");
 
   const statusLabel = idleEnded
-    ? "Beendet wegen Inaktivität"
+    ? "Inaktiv"
     : status === "connected"
       ? isSpeaking
         ? "Spricht"
