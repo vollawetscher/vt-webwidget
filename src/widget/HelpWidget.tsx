@@ -14,6 +14,7 @@ import {
   type VoiceChoice,
 } from "../lib/agent";
 import { IDLE_TIMEOUT_MS, remainingIdleMs, shouldEndIdleSession } from "./idle";
+import { micDenied } from "./mic";
 import { RichText } from "./markdown";
 import "./widget.css";
 
@@ -40,12 +41,6 @@ const sessionDefaults: UseConversationOptions = {
   serverLocation: SERVER_LOCATION,
   stripAudioTags: true,
 };
-
-function micDenied(message: string) {
-  return /notallowed|not allowed|permission|denied|microphone|mikrofon|not found|notfound/i.test(
-    message,
-  );
-}
 
 function isOpeningGreeting(text: string) {
   return /hallo,\s*hier ist der video\.?\s*taxi support-assistent/i.test(text);
@@ -321,11 +316,11 @@ function ChatApp({ embed }: { embed: boolean }) {
       }
       setAwaiting(false);
     },
-    onError: (message) => {
+    onError: (message, context) => {
       setAwaiting(false);
       startingRef.current = false;
       const text = typeof message === "string" ? message : "";
-      if (voiceOnRef.current && micDenied(text)) {
+      if (voiceOnRef.current && micDenied(text, context)) {
         voiceOnRef.current = false;
         setVoiceOn(false);
         setMicNote("Mikrofon nicht verfügbar. Du kannst weiter schreiben.");
