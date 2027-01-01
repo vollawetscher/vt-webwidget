@@ -154,6 +154,10 @@
   margin: 2px 0 0;
   color: var(--vt-muted);
   font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .vt-status[data-state="connected"] {
@@ -162,6 +166,10 @@
 
 .vt-status[data-state="error"] {
   color: #8c232c;
+}
+
+.vt-status[data-state="idle"] {
+  color: var(--vt-muted);
 }
 
 .vt-icon-button {
